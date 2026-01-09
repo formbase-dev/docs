@@ -37,7 +37,6 @@
               "integrations/vue-vanilla",
               "integrations/vue-formkit",
               "integrations/svelte",
-              "integrations/gatsby",
               "integrations/remix"
             ]
           },
@@ -48,7 +47,6 @@
               "file-uploads/basic-file-upload",
               "file-uploads/multiple-files",
               "file-uploads/allowed-file-types",
-              "file-uploads/size-limits",
               "file-uploads/error-handling",
               "file-uploads/security-considerations"
             ]
@@ -57,11 +55,9 @@
             "group": "Form Settings",
             "icon": "sliders",
             "pages": [
-              "settings/form-title-description",
               "settings/email-notifications",
               "settings/default-recipient-email",
-              "settings/enable-disable-submissions",
-              "settings/data-retention"
+              "settings/enable-disable-submissions"
             ]
           },
           {
@@ -93,7 +89,6 @@
             "pages": [
               "security/spam-protection",
               "security/honeypot-fields",
-              "security/rate-limiting",
               "security/cors-policies",
               "security/input-validation"
             ]
