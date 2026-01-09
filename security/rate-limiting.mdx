@@ -1,0 +1,30 @@
+---
+title: "Rate Limiting"
+sidebarTitle: "Rate Limiting"
+description: "Formbase endpoints work with your edge rate limits to prevent abuse."
+icon: "gauge-high"
+---
+
+
+Formbase is designed to work behind your existing infrastructure. Configure rate limits at your edge (Cloudflare, Nginx, etc.) to protect against spam bursts and abuse.
+
+## Cloudflare rate limit rule
+
+```text cloudflare-rule
+If request path matches /f/* and rate > 60/minute per IP -> block
+```
+
+## Nginx rate limiting
+
+```nginx nginx.conf
+limit_req_zone $binary_remote_addr zone=formbase:10m rate=60r/m;
+
+location /f/ {
+  limit_req zone=formbase burst=20 nodelay;
+}
+```
+
+## Tips
+
+- Rate limits work best with spam protection and honeypots.
+- Adjust burst settings for legitimate traffic spikes.

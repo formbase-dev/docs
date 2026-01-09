@@ -1,0 +1,75 @@
+---
+title: "Data Format Reference"
+sidebarTitle: "Data Format"
+description: "How Formbase stores and exports submission data."
+icon: "database"
+---
+
+
+Formbase stores submission data as JSON with dynamic keys. Keys are created from the form field names you submit.
+
+## Standard HTML form
+
+**HTML**
+
+```html form.html
+<form action="https://submit.formbase.dev/f/YOUR_FORM_ID" method="POST">
+  <input name="name" type="text" />
+  <input name="email" type="email" />
+  <textarea name="message"></textarea>
+</form>
+```
+
+**Stored data**
+
+```json stored.json
+{
+  "name": "Ada Lovelace",
+  "email": "ada@example.com",
+  "message": "Hello from Formbase"
+}
+```
+
+## JSON submission
+
+**Request**
+
+```json request.json
+{
+  "name": "Ada",
+  "tags": ["beta", "priority"],
+  "meta": { "source": "pricing" }
+}
+```
+
+**Stored data**
+
+```json stored-nested.json
+{
+  "name": "Ada",
+  "tags": ["beta", "priority"],
+  "meta": { "source": "pricing" }
+}
+```
+
+## File uploads
+
+**HTML**
+
+```html file-upload.html
+<input name="file" type="file" />
+```
+
+**Stored data**
+
+```json file-stored.json
+{
+  "file": "https://storage.example.com/abc123.pdf"
+}
+```
+
+## Notes on dynamic keys
+
+- Formbase updates the key list as new fields appear.
+- The CSV export header is built from the key list.
+- If your field names change, exports will include both old and new columns.

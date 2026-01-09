@@ -1,0 +1,53 @@
+---
+title: "File Upload Security"
+sidebarTitle: "Security"
+description: "Protect your app and users when accepting files."
+icon: "shield-check"
+---
+
+
+File uploads are one of the most common attack vectors. Formbase stores files safely, but you should still validate and constrain uploads in your app.
+
+## Formbase protects your uploads
+
+Formbase stores uploaded files in isolated S3-compatible storage with secure access controls. Files are served via signed URLs when needed.
+
+## Key security rules
+
+- Never trust file extensions alone.
+- Validate MIME types and inspect file signatures.
+- Store files in private buckets when possible and use signed URLs.
+- Scan uploads for malware if they will be redistributed.
+
+## Example 1: Verify file signatures (magic bytes)
+
+```ts validate.ts
+function isPdf(buffer: Buffer) {
+  const signature = buffer.subarray(0, 4).toString('hex');
+  return signature === '25504446'; // %PDF
+}
+
+if (!isPdf(fileBuffer)) {
+  throw new Error('Invalid PDF file');
+}
+```
+
+## Example 2: Use signed URLs for downloads
+
+```ts signed-url.ts
+const url = await storage.signGetUrl({
+  bucket: 'formbase',
+  object: 'file.pdf',
+  expiresIn: 60 * 10, // 10 minutes
+});
+```
+
+## Example 3: Malware scanning workflow
+
+```text
+Upload -> Store in quarantine -> Scan -> Move to public/private bucket
+```
+
+## Why server-side validation matters
+
+Client-side checks can be bypassed. Always validate on the server before processing or sharing files.

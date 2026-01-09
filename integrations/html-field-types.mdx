@@ -1,0 +1,260 @@
+---
+title: "HTML Field Types"
+sidebarTitle: "HTML Field Types"
+description: "Markup, submission data shape, and special handling for every standard input type."
+icon: "input-text"
+---
+
+
+This page lists every standard HTML input type and how Formbase records it. Each example shows the markup, the submission data shape, and any special handling to keep in mind.
+
+## text
+
+```html
+<input type="text" name="fullName" />
+```
+
+```json
+{
+  "fullName": "Ada Lovelace"
+}
+```
+
+Use `required`, `minlength`, and `maxlength` for basic validation.
+
+## email
+
+```html
+<input type="email" name="email" />
+```
+
+```json
+{
+  "email": "ada@example.com"
+}
+```
+
+Browsers validate the format automatically.
+
+## password
+
+```html
+<input type="password" name="password" />
+```
+
+```json
+{
+  "password": "example-password"
+}
+```
+
+Avoid collecting passwords unless you must; treat submissions as sensitive data.
+
+## number
+
+```html
+<input type="number" name="budget" min="0" step="1" />
+```
+
+```json
+{
+  "budget": "5000"
+}
+```
+
+Values arrive as strings; convert to numbers in your own processing pipeline.
+
+## tel
+
+```html
+<input type="tel" name="phone" />
+```
+
+```json
+{
+  "phone": "+1 555 0100"
+}
+```
+
+Use `pattern` for basic formatting rules.
+
+## url
+
+```html
+<input type="url" name="website" />
+```
+
+```json
+{
+  "website": "https://example.com"
+}
+```
+
+Browser validation enforces a URL format.
+
+## date
+
+```html
+<input type="date" name="startDate" />
+```
+
+```json
+{
+  "startDate": "2026-01-03"
+}
+```
+
+Values are ISO date strings; store as strings or parse into dates.
+
+## time
+
+```html
+<input type="time" name="startTime" />
+```
+
+```json
+{
+  "startTime": "09:30"
+}
+```
+
+Values are strings in local time.
+
+## datetime-local
+
+```html
+<input type="datetime-local" name="meetingTime" />
+```
+
+```json
+{
+  "meetingTime": "2026-01-03T09:30"
+}
+```
+
+Values are local time strings without timezone info.
+
+## textarea
+
+```html
+<textarea name="message"></textarea>
+```
+
+```json
+{
+  "message": "Hello from a multiline field."
+}
+```
+
+Preserve line breaks in your exports.
+
+## select
+
+```html
+<select name="plan">
+  <option value="starter">Starter</option>
+  <option value="pro">Pro</option>
+</select>
+```
+
+```json
+{
+  "plan": "pro"
+}
+```
+
+For multiple selections, send JSON or use a custom encoding.
+
+## radio
+
+```html
+<label>
+  <input type="radio" name="priority" value="low" /> Low
+</label>
+<label>
+  <input type="radio" name="priority" value="high" /> High
+</label>
+```
+
+```json
+{
+  "priority": "high"
+}
+```
+
+Only the selected value is submitted.
+
+## checkbox (single)
+
+```html
+<label>
+  <input type="checkbox" name="terms" value="accepted" />
+  I agree to the terms
+</label>
+```
+
+```json
+{
+  "terms": "accepted"
+}
+```
+
+Unchecked boxes do not submit a value.
+
+## checkbox (multiple)
+
+```html
+<label>
+  <input type="checkbox" name="interests" value="design" /> Design
+</label>
+<label>
+  <input type="checkbox" name="interests" value="dev" /> Development
+</label>
+```
+
+Multiple values with the same name collapse to the last value when using `multipart/form-data`. To send arrays, submit as JSON:
+
+```json
+{
+  "interests": ["design", "dev"]
+}
+```
+
+## file
+
+```html
+<input type="file" name="file" />
+```
+
+```json
+{
+  "file": "https://storage.example.com/..."
+}
+```
+
+Use `multipart/form-data` for file uploads.
+
+## hidden
+
+```html
+<input type="hidden" name="source" value="pricing-page" />
+```
+
+```json
+{
+  "source": "pricing-page"
+}
+```
+
+Great for UTM tags and form context metadata.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="File uploads" icon="cloud-arrow-up" href="/file-uploads/basic-file-upload">
+    Accept files with submissions
+  </Card>
+  <Card title="Data format reference" icon="database" href="/submissions/data-format-reference">
+    How submission data is stored
+  </Card>
+</CardGroup>

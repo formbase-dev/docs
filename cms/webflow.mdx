@@ -1,0 +1,84 @@
+---
+title: "Formbase + Webflow: Form Backend for Webflow Sites"
+sidebarTitle: "Webflow"
+description: "Add a powerful form backend to your Webflow site. Collect submissions, file uploads, and email notifications without code."
+icon: "w"
+---
+
+
+Webflow is great for design, but its built-in form handling is limited. Formbase gives you a real backend without losing Webflow's layout control.
+
+## Setup
+
+<Steps>
+  <Step title="Create your form">
+    Create a form in Formbase and copy the endpoint.
+  </Step>
+  <Step title="Add embed element">
+    In Webflow Designer, add an **Embed** element where your form should live.
+  </Step>
+  <Step title="Paste form code">
+    Paste the HTML form snippet and set the `action` to your Formbase endpoint.
+  </Step>
+  <Step title="Test submission">
+    Publish and submit a test entry.
+  </Step>
+</Steps>
+
+## Basic Webflow embed
+
+```html form.html
+<form action="https://submit.formbase.dev/f/YOUR_FORM_ID" method="POST">
+  <label for="name">Name</label>
+  <input id="name" name="name" type="text" required />
+
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email" required />
+
+  <button type="submit">Send</button>
+</form>
+```
+
+## AJAX submission inside Webflow
+
+```html webflow-ajax.html
+<form id="webflow-contact">
+  <label for="message">Message</label>
+  <textarea id="message" name="message" required></textarea>
+  <button type="submit">Send</button>
+  <p id="status" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  const form = document.getElementById('webflow-contact');
+  const status = document.getElementById('status');
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    status.textContent = '';
+
+    try {
+      const response = await fetch('https://submit.formbase.dev/f/YOUR_FORM_ID', {
+        method: 'POST',
+        body: new FormData(form),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Submission failed: ${response.status}`);
+      }
+
+      status.textContent = 'Thanks!';
+      form.reset();
+    } catch (error) {
+      console.error(error);
+      status.textContent = 'Submission failed. Please retry.';
+    }
+  });
+</script>
+```
+
+## Webflow gotchas
+
+- Webflow form blocks do not expose the `action` attribute by default; use an Embed block for full control.
+- Remove any Webflow-specific attributes like `data-name` if they conflict with your markup.
+- Always publish after changes; the Designer preview does not run custom code the same way.

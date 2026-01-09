@@ -1,0 +1,35 @@
+---
+title: "Running in Production"
+sidebarTitle: "Production"
+description: "Checklist for a stable and secure deployment."
+icon: "rocket"
+---
+
+
+Use this checklist before going live.
+
+## Production checklist
+
+- Set `NEXT_PUBLIC_APP_URL` to your public domain.
+- Enable TLS (HTTPS) at your reverse proxy.
+- Configure backups for your database and storage bucket.
+- Set rate limits at the edge.
+- Monitor logs and alerts for failures.
+
+## Reverse proxy headers
+
+```nginx nginx.conf
+proxy_set_header X-Forwarded-Proto $scheme;
+proxy_set_header X-Forwarded-Host $host;
+```
+
+## Health check
+
+```bash health-check.sh
+curl -I https://forms.example.com
+```
+
+## Tips
+
+- Use a staging environment for testing upgrades.
+- Document your recovery plan and credentials.

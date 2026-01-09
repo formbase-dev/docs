@@ -1,0 +1,36 @@
+---
+title: "File Storage (MinIO)"
+sidebarTitle: "File Storage"
+description: "Configure S3-compatible storage for file uploads."
+icon: "hard-drive"
+---
+
+
+Formbase stores uploaded files in an S3-compatible bucket. MinIO is the easiest local option.
+
+## MinIO local configuration
+
+```ini .env
+STORAGE_ENDPOINT=minio
+STORAGE_PORT=9002
+STORAGE_USESSL=false
+STORAGE_ACCESS_KEY=formbase
+STORAGE_SECRET_KEY=password
+STORAGE_BUCKET=formbase
+```
+
+## S3-compatible provider
+
+```ini .env
+STORAGE_ENDPOINT=s3.us-east-1.amazonaws.com
+STORAGE_PORT=443
+STORAGE_USESSL=true
+STORAGE_ACCESS_KEY=your-access-key
+STORAGE_SECRET_KEY=your-secret-key
+STORAGE_BUCKET=formbase
+```
+
+## Tips
+
+- Keep buckets private and use signed URLs for downloads.
+- Rotate storage credentials regularly.

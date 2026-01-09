@@ -1,0 +1,49 @@
+---
+title: "Spam Protection"
+sidebarTitle: "Spam Protection"
+description: "Formbase helps protect your forms from spam with multiple defense layers."
+icon: "shield-halved"
+---
+
+
+Formbase supports multiple spam protection strategies out of the box. Combine techniques for the best results.
+
+## Strategy checklist
+
+- Use a honeypot field (see next page).
+- Add basic client-side validation.
+- Rate-limit submission bursts.
+- Block obvious bot user agents at your edge.
+
+## Time-based trap
+
+Reject submissions that happen too quickly.
+
+```html form.html
+<form id="contact-form">
+  <input type="hidden" name="form_started_at" value="" />
+  <input name="email" type="email" required />
+  <button type="submit">Send</button>
+</form>
+
+<script>
+  const form = document.getElementById('contact-form');
+  form.form_started_at.value = Date.now().toString();
+</script>
+```
+
+On the server, reject if the submission is faster than a human could complete.
+
+## Simple bot challenge
+
+```html challenge.html
+<label for="challenge">What is 2 + 3?</label>
+<input id="challenge" name="challenge" type="text" required />
+```
+
+Check the answer server-side before processing.
+
+## Notes
+
+- Combine multiple defenses for better results.
+- Avoid adding too much friction for real users.

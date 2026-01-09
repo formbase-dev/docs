@@ -1,0 +1,83 @@
+---
+title: "Formbase + Squarespace: Form Backend for Squarespace Sites"
+sidebarTitle: "Squarespace"
+description: "Upgrade your Squarespace forms with file uploads, custom redirects, and email notifications."
+icon: "square"
+---
+
+
+Squarespace allows custom HTML via Code Blocks. That is the easiest way to use Formbase.
+
+## Setup
+
+<Steps>
+  <Step title="Create your form">
+    Create a form in Formbase and copy the endpoint.
+  </Step>
+  <Step title="Add Code block">
+    In Squarespace, edit your page and insert a **Code** block.
+  </Step>
+  <Step title="Paste form code">
+    Paste the form HTML and set the `action` to your Formbase endpoint.
+  </Step>
+  <Step title="Test submission">
+    Save and test a submission.
+  </Step>
+</Steps>
+
+## Basic HTML form
+
+```html form.html
+<form action="https://submit.formbase.dev/f/YOUR_FORM_ID" method="POST">
+  <label for="name">Name</label>
+  <input id="name" name="name" type="text" required />
+
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email" required />
+
+  <button type="submit">Send</button>
+</form>
+```
+
+## AJAX submission
+
+```html squarespace-ajax.html
+<form id="ss-contact">
+  <label for="message">Message</label>
+  <textarea id="message" name="message" required></textarea>
+  <button type="submit">Send</button>
+  <p id="status" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  const form = document.getElementById('ss-contact');
+  const status = document.getElementById('status');
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    status.textContent = '';
+
+    try {
+      const response = await fetch('https://submit.formbase.dev/f/YOUR_FORM_ID', {
+        method: 'POST',
+        body: new FormData(form),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Submission failed: ${response.status}`);
+      }
+
+      status.textContent = 'Submitted!';
+      form.reset();
+    } catch (error) {
+      console.error(error);
+      status.textContent = 'Submission failed. Please retry.';
+    }
+  });
+</script>
+```
+
+## Squarespace gotchas
+
+- Some Squarespace plans restrict custom code blocks.
+- Test on a published page to confirm scripts run as expected.

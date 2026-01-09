@@ -1,11 +1,11 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "Mint Starter Kit",
+  "name": "Formbase",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#171717",
+    "light": "#FAFAFA",
+    "dark": "#171717"
   },
   "favicon": "/favicon.svg",
   "navigation": {
@@ -14,56 +14,118 @@
         "tab": "Guides",
         "groups": [
           {
-            "group": "Getting started",
+            "group": "Getting Started",
+            "icon": "rocket",
             "pages": [
-              "index",
-              "quickstart",
-              "development"
+              "getting-started/introduction",
+              "getting-started/creating-your-first-form",
+              "getting-started/receiving-your-first-submission",
+              "getting-started/your-form-endpoint"
             ]
           },
           {
-            "group": "Customization",
+            "group": "Integrations",
+            "icon": "puzzle-piece",
             "pages": [
-              "essentials/settings",
-              "essentials/navigation"
+              "integrations/html-forms",
+              "integrations/html-field-types",
+              "integrations/javascript-ajax",
+              "integrations/react-hook-form",
+              "integrations/react-formik",
+              "integrations/react-vanilla",
+              "integrations/nextjs-app-router",
+              "integrations/vue-vanilla",
+              "integrations/vue-formkit",
+              "integrations/svelte",
+              "integrations/gatsby",
+              "integrations/remix"
             ]
           },
           {
-            "group": "Writing content",
+            "group": "File Uploads",
+            "icon": "cloud-arrow-up",
             "pages": [
-              "essentials/markdown",
-              "essentials/code",
-              "essentials/images",
-              "essentials/reusable-snippets"
+              "file-uploads/basic-file-upload",
+              "file-uploads/multiple-files",
+              "file-uploads/allowed-file-types",
+              "file-uploads/size-limits",
+              "file-uploads/error-handling",
+              "file-uploads/security-considerations"
             ]
           },
           {
-            "group": "AI tools",
+            "group": "Form Settings",
+            "icon": "sliders",
             "pages": [
-              "ai-tools/cursor",
-              "ai-tools/claude-code",
-              "ai-tools/windsurf"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "API reference",
-        "groups": [
-          {
-            "group": "API documentation",
-            "pages": [
-              "api-reference/introduction"
+              "settings/form-title-description",
+              "settings/email-notifications",
+              "settings/default-recipient-email",
+              "settings/enable-disable-submissions",
+              "settings/data-retention"
             ]
           },
           {
-            "group": "Endpoint examples",
+            "group": "Redirects",
+            "icon": "arrow-right-arrow-left",
             "pages": [
-              "api-reference/endpoint/get",
-              "api-reference/endpoint/create",
-              "api-reference/endpoint/delete",
-              "api-reference/endpoint/webhook"
+              "redirects/basic-redirect-setup",
+              "redirects/dynamic-url-parameters",
+              "redirects/passing-submission-data",
+              "redirects/conditional-redirects",
+              "redirects/error-page-redirects",
+              "redirects/spa-handling"
             ]
+          },
+          {
+            "group": "Submissions",
+            "icon": "inbox",
+            "pages": [
+              "submissions/viewing-submissions",
+              "submissions/exporting-to-csv",
+              "submissions/exporting-to-json",
+              "submissions/data-format-reference",
+              "submissions/deleting-submissions"
+            ]
+          },
+          {
+            "group": "Security",
+            "icon": "shield-check",
+            "pages": [
+              "security/spam-protection",
+              "security/honeypot-fields",
+              "security/rate-limiting",
+              "security/cors-policies",
+              "security/input-validation"
+            ]
+          },
+          {
+            "group": "Self-Hosting",
+            "icon": "server",
+            "pages": [
+              "self-hosting/requirements",
+              "self-hosting/docker-compose-setup",
+              "self-hosting/environment-variables",
+              "self-hosting/database-configuration",
+              "self-hosting/email-setup",
+              "self-hosting/file-storage",
+              "self-hosting/running-in-production"
+            ]
+          },
+          {
+            "group": "CMS Platforms",
+            "icon": "browser",
+            "pages": [
+              "cms/webflow",
+              "cms/squarespace",
+              "cms/wordpress",
+              "cms/wix",
+              "cms/framer"
+            ]
+          },
+          {
+            "group": "FAQ",
+            "icon": "circle-question",
+            "pages": ["faq/common-questions"]
           }
         ]
       }
@@ -71,14 +133,9 @@
     "global": {
       "anchors": [
         {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
+          "anchor": "GitHub",
+          "href": "https://github.com/formbase-dev/formbase",
+          "icon": "github"
         }
       ]
     }
@@ -91,32 +148,31 @@
     "links": [
       {
         "label": "Support",
-        "href": "mailto:hi@mintlify.com"
+        "href": "https://github.com/formbase-dev/formbase/issues"
       }
     ],
     "primary": {
       "type": "button",
       "label": "Dashboard",
-      "href": "https://dashboard.mintlify.com"
+      "href": "https://formbase.dev"
     }
   },
   "contextual": {
     "options": [
-     "copy",
-     "view",
-     "chatgpt",
-     "claude",
-     "perplexity",
-     "mcp",
-     "cursor",
-     "vscode"
-   ]
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "perplexity",
+      "mcp",
+      "cursor",
+      "vscode"
+    ]
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "x": "https://x.com/formbase",
+      "github": "https://github.com/formbase-dev/formbase"
     }
   }
 }
