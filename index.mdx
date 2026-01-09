@@ -1,97 +1,70 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "Formbase Documentation"
+description: "Open-source form backend. Get submissions in your inbox and dashboard. No backend code required."
 ---
 
-## Setting up
+Formbase is an open-source form backend that receives submissions from any frontend, stores them, and notifies you. You own the UI and validation, while Formbase handles storage, file uploads, and email alerts.
 
-Get your documentation site up and running in minutes.
+Every form gets a unique endpoint like `https://formbase.dev/s/your-form-id` (or `https://your-domain.com/s/your-form-id` when self-hosted). Browser posts land on a built-in success page, and server submissions return JSON.
 
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Create your first form" icon="plus" href="/getting-started/creating-your-first-form">
+    Set up a form in the dashboard and get your endpoint.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Framework integrations" icon="puzzle-piece" href="/integrations/html-forms">
+    React, Vue, Next.js, Svelte, and more.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="File uploads" icon="cloud-arrow-up" href="/file-uploads/basic-file-upload">
+    Accept files alongside text fields.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Self-hosting" icon="server" href="/self-hosting/requirements">
+    Run Formbase on your own infrastructure.
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## Quick start: Plain HTML
 
-Everything you need to create world-class documentation.
+This is the simplest way to use Formbase. Post a standard HTML form and let Formbase handle the redirect.
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+<Steps>
+  <Step title="Create a form endpoint">
+    In the Formbase dashboard, create a new form and copy its endpoint URL.
+  </Step>
+  <Step title="Paste the endpoint into your form">
+    Use the endpoint as the form `action`. This works in any static site or template.
 
-## Need inspiration?
+    ```html index.html
+    <form action="https://formbase.dev/s/YOUR_FORM_ID" method="POST">
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" required />
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required />
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" required></textarea>
+
+      <button type="submit">Send</button>
+    </form>
+    ```
+
+    The `name` attributes become the keys in your submission data.
+  </Step>
+  <Step title="Submit and check your dashboard">
+    Submit the form in a browser and confirm the submission appears in the dashboard.
+  </Step>
+</Steps>
+
+## Why Formbase
+
+<CardGroup cols={3}>
+  <Card title="Open Source" icon="github">
+    MIT licensed. Self-host or use the managed service.
+  </Card>
+  <Card title="Great DX" icon="code">
+    Works with any framework. No vendor lock-in.
+  </Card>
+  <Card title="Own Your Data" icon="database">
+    Export submissions anytime. No data hostage situations.
+  </Card>
+</CardGroup>

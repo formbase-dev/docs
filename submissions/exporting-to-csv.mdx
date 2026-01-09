@@ -1,0 +1,27 @@
+---
+title: "Exporting to CSV"
+description: "Download submissions as a CSV file."
+---
+
+CSV exports are useful for spreadsheets and quick analysis. Formbase generates a CSV with columns based on your form's field names and a row for each submission.
+
+Use CSV when your data is mostly flat (text, email, single-value fields).
+
+<Steps>
+  <Step title="Open the submissions tab">
+    In the dashboard, open the form and go to the "Submissions" tab.
+  </Step>
+  <Step title="Export as CSV">
+    Click the "Export" button and choose "Export as CSV". The file downloads immediately.
+  </Step>
+</Steps>
+
+## What to expect in the CSV
+
+- Columns are the field names you have submitted.
+- Missing fields appear as empty cells.
+- File uploads appear as URLs under `file` or `image`.
+
+<Callout type="note">
+  If you need nested data or arrays, use the JSON export instead.
+</Callout>

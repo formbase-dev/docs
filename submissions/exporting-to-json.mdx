@@ -1,0 +1,34 @@
+---
+title: "Exporting to JSON"
+description: "Download submissions as JSON for programmatic processing."
+---
+
+JSON exports are best when you want to process submissions programmatically or preserve structured fields like arrays and objects. Formbase exports a JSON array where each item is the submitted data object.
+
+<Steps>
+  <Step title="Open the submissions tab">
+    In the dashboard, open the form and go to the "Submissions" tab.
+  </Step>
+  <Step title="Export as JSON">
+    Click the "Export" button and choose "Export as JSON". The file downloads immediately.
+  </Step>
+</Steps>
+
+## Export format
+
+```json
+[
+  {
+    "name": "Ada Lovelace",
+    "email": "ada@example.com",
+    "message": "Hello from Formbase"
+  },
+  {
+    "name": "Grace Hopper",
+    "email": "grace@example.com",
+    "message": "Another submission"
+  }
+]
+```
+
+Only the submitted data is included. Metadata like IDs and timestamps stay in the dashboard.

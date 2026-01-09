@@ -1,0 +1,38 @@
+---
+title: "Creating Your First Form"
+sidebarTitle: "Create a Form"
+description: "Set up a form endpoint in the Formbase dashboard."
+---
+
+Creating a form in Formbase gives you a unique endpoint you can post to from any site or application. The title and description are for your own organization and do not affect submissions.
+
+You can also define a return URL. After a browser submission, Formbase shows a success page with a button that sends users back to that URL.
+
+<Steps>
+  <Step title="Open the dashboard">
+    Sign in to Formbase and click "New Form" in your dashboard.
+  </Step>
+  <Step title="Name your form">
+    Add a title and optional description to make it easy to find later. These fields appear only in your dashboard.
+  </Step>
+  <Step title="(Optional) Set a return URL">
+    If you want a button on the success page that sends visitors back to your site, add a return URL now or update it later in settings.
+  </Step>
+  <Step title="Save and copy the endpoint">
+    After saving, Formbase shows your endpoint, for example:
+
+    ```text
+    https://formbase.dev/s/your-form-id
+    ```
+
+    Use this endpoint as the `action` in an HTML form or as the URL in your fetch request.
+  </Step>
+</Steps>
+
+<Callout type="tip">
+  You can rename the form, update the return URL, and change email notification settings at any time from the form settings page.
+</Callout>
+
+## Next step
+
+Go to [Your form endpoint](/getting-started/your-form-endpoint) to learn how submissions are handled and how to use the endpoint in different environments.
