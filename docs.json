@@ -2,6 +2,7 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "Formbase",
+  "openapi": "/openapi.json",
   "colors": {
     "primary": "#171717",
     "light": "#FAFAFA",
@@ -121,6 +122,41 @@
             "group": "FAQ",
             "icon": "circle-question",
             "pages": ["faq/common-questions"]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Overview",
+            "icon": "book",
+            "pages": ["api-reference/overview"]
+          },
+          {
+            "group": "Forms",
+            "icon": "rectangle-list",
+            "pages": [
+              "api-reference/forms/list-all-forms",
+              "api-reference/forms/get-a-single-form",
+              "api-reference/forms/create-a-new-form",
+              "api-reference/forms/duplicate-a-form",
+              "api-reference/forms/create-multiple-forms",
+              "api-reference/forms/update-a-form",
+              "api-reference/forms/update-multiple-forms",
+              "api-reference/forms/delete-a-form",
+              "api-reference/forms/delete-multiple-forms"
+            ]
+          },
+          {
+            "group": "Submissions",
+            "icon": "inbox",
+            "pages": [
+              "api-reference/submissions/list-submissions-for-a-form",
+              "api-reference/submissions/get-a-single-submission",
+              "api-reference/submissions/delete-a-submission",
+              "api-reference/submissions/delete-multiple-submissions"
+            ]
           }
         ]
       }

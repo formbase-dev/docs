@@ -1,0 +1,8 @@
+{
+  "name": "formbase-docs",
+  "private": true,
+  "scripts": {
+    "dev": "bunx mint dev",
+    "update-api": "curl -s https://formbase.dev/api/v1/openapi.json > openapi.json && bunx @mintlify/scraping@latest openapi-file openapi.json -o api-reference"
+  }
+}
