@@ -1,121 +1,90 @@
 ---
-title: "Vue FormKit Integration"
-sidebarTitle: "Vue FormKit"
-description: "Use FormKit for validation and composable form UI."
-icon: "vuejs"
+title: "Vue + FormKit"
+description: "Submit FormKit forms to Formbase."
 ---
 
+FormKit handles form state and validation in Vue. You can send the submitted values directly to Formbase as JSON, or switch to `FormData` when you need file uploads.
 
-FormKit pairs nicely with Formbase for validation and structured inputs.
+Because Formbase returns a `303` redirect to browser requests, treat that status as success in your client-side handler.
 
-## Setup
+<Steps>
+  <Step title="Wire up the submit handler">
+    Use FormKit's `@submit` hook to send data to Formbase.
+  </Step>
+  <Step title="Send the data">
 
-```ts main.ts
-import { createApp } from 'vue';
-import { plugin, defaultConfig } from '@formkit/vue';
-import App from './App.vue';
+    <Tabs>
+      <Tab title="JSON submission">
 
-createApp(App)
-  .use(plugin, defaultConfig())
-  .mount('#app');
-```
+      ```vue
+      <script setup>
+      import { ref } from 'vue';
 
-## Example 1: Basic submission
+      const status = ref('');
 
-```vue ContactForm.vue
-<template>
-  <FormKit
-    type="form"
-    submit-label="Send"
-    @submit="handleSubmit"
-  >
-    <FormKit type="text" name="name" label="Name" validation="required" />
-    <FormKit type="email" name="email" label="Email" validation="required" />
-    <FormKit
-      type="textarea"
-      name="message"
-      label="Message"
-      validation="required"
-    />
-    <p role="status">{{ status }}</p>
-  </FormKit>
-</template>
+      const handleSubmit = async (data) => {
+        const response = await fetch('https://formbase.dev/s/YOUR_FORM_ID', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+          redirect: 'manual',
+        });
 
-<script setup lang="ts">
-import { ref } from 'vue';
+        status.value = response.status === 303 || response.ok
+          ? 'Submitted!'
+          : 'Submission failed.';
+      };
+      </script>
 
-const status = ref('');
+      <template>
+        <FormKit type="form" submit-label="Send" @submit="handleSubmit">
+          <FormKit name="name" label="Name" validation="required" />
+          <FormKit name="email" label="Email" validation="required|email" />
+          <FormKit name="message" type="textarea" label="Message" validation="required" />
+        </FormKit>
+        <p v-if="status">{{ status }}</p>
+      </template>
+      ```
 
-const handleSubmit = async (data: Record<string, string>) => {
-  status.value = '';
+      JSON is ideal when you do not need file uploads.
+      </Tab>
+      <Tab title="File upload">
 
-  try {
-    const response = await fetch('https://submit.formbase.dev/f/YOUR_FORM_ID', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data),
-    });
+      ```vue
+      <script setup>
+      import { ref } from 'vue';
 
-    if (!response.ok) {
-      throw new Error(`Submission failed: ${response.status}`);
-    }
+      const status = ref('');
 
-    status.value = 'Submitted!';
-  } catch (error) {
-    console.error(error);
-    status.value = 'Submission failed. Please retry.';
-  }
-};
-</script>
-```
+      const handleSubmit = async (_data, node) => {
+        const formEl = node.el; // underlying form element
+        const response = await fetch('https://formbase.dev/s/YOUR_FORM_ID', {
+          method: 'POST',
+          body: new FormData(formEl),
+          redirect: 'manual',
+        });
 
-## Example 2: File uploads with FormKit
+        status.value = response.status === 303 || response.ok
+          ? 'Uploaded!'
+          : 'Upload failed.';
+      };
+      </script>
 
-```vue UploadForm.vue
-<template>
-  <FormKit type="form" submit-label="Send" @submit="handleSubmit">
-    <FormKit type="text" name="name" label="Name" validation="required" />
-    <FormKit type="file" name="attachment" label="Attachment" />
-    <p role="status">{{ status }}</p>
-  </FormKit>
-</template>
+      <template>
+        <FormKit type="form" submit-label="Upload" @submit="handleSubmit">
+          <FormKit name="name" label="Name" validation="required" />
+          <FormKit name="resume" type="file" label="Resume" />
+        </FormKit>
+        <p v-if="status">{{ status }}</p>
+      </template>
+      ```
 
-<script setup lang="ts">
-import { ref } from 'vue';
+      This approach forwards the underlying form element as `FormData`.
+      </Tab>
+    </Tabs>
+  </Step>
+</Steps>
 
-const status = ref('');
-
-const handleSubmit = async (data: Record<string, unknown>) => {
-  status.value = '';
-
-  const formData = new FormData();
-  formData.append('name', String(data.name ?? ''));
-
-  const files = data.attachment as File[] | undefined;
-  if (files && files[0]) {
-    formData.append('file', files[0]);
-  }
-
-  try {
-    const response = await fetch('https://submit.formbase.dev/f/YOUR_FORM_ID', {
-      method: 'POST',
-      body: formData,
-    });
-
-    if (!response.ok) {
-      throw new Error(`Upload failed: ${response.status}`);
-    }
-
-    status.value = 'Uploaded!';
-  } catch (error) {
-    console.error(error);
-    status.value = 'Upload failed. Please retry.';
-  }
-};
-</script>
-```
-
-## Notes
-
-- FormKit file inputs return an array of `File` objects.
-- Use FormKit validation rules for better UX.
+<Callout type="note">
+  Use a server-side submit if you need a JSON response from Formbase.
+</Callout>

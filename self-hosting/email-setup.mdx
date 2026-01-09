@@ -1,31 +1,38 @@
 ---
 title: "Email Setup (SMTP/Resend)"
 sidebarTitle: "Email Setup"
-description: "Configure email notifications for self-hosted Formbase."
+description: "Configure email delivery for self-hosted Formbase."
 icon: "envelope"
 ---
 
+Formbase sends emails for account verification, password resets, and optional submission notifications. You must configure an email transport in self-hosted environments.
 
-Formbase supports SMTP and Resend for sending submission notifications.
+Choose one of the supported transports below.
 
-## SMTP configuration
+<Steps>
+  <Step title="SMTP configuration">
 
-```ini .env
-SMTP_TRANSPORT=smtp
-SMTP_HOST=smtp.mailgun.org
-SMTP_PORT=587
-SMTP_USER=postmaster@example.com
-SMTP_PASS=your-password
-```
+    ```ini
+    SMTP_TRANSPORT=smtp
+    SMTP_HOST=smtp.mailgun.org
+    SMTP_PORT=587
+    SMTP_USER=postmaster@example.com
+    SMTP_PASS=your-password
+    ```
 
-## Resend configuration
+    `SMTP_USER` and `SMTP_PASS` must either both be set or both be empty.
+  </Step>
+  <Step title="Resend configuration">
 
-```ini .env
-SMTP_TRANSPORT=resend
-RESEND_API_KEY=re_xxx
-```
+    ```ini
+    SMTP_TRANSPORT=resend
+    RESEND_API_KEY=re_xxx
+    ```
 
-## Tips
+    Resend uses API key authentication and requires no SMTP host.
+  </Step>
+</Steps>
 
-- Use a dedicated sending domain for better deliverability.
-- Test notifications using a simple form before going live.
+<Callout type="tip">
+  Use a dedicated sending domain for better deliverability and easier monitoring.
+</Callout>

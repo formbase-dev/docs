@@ -1,42 +1,27 @@
 ---
-title: "Input Validation Best Practices"
-sidebarTitle: "Input Validation"
-description: "Formbase accepts validated data and stores it securely. Add your own validation for maximum protection."
-icon: "check-double"
+title: "Input Validation"
+description: "Validate data before submitting to Formbase."
 ---
 
+Formbase stores whatever data you submit. It does not enforce a schema or validate field values on the server, so you should validate input in your frontend or in a backend proxy.
 
-Formbase stores your submission data securely, but adding your own validation ensures data quality. Client-side validation improves UX; server-side validation protects your system.
+Use client-side validation for UX and server-side validation when data integrity matters.
 
-## Client-side validation for UX
+<Steps>
+  <Step title="Add client-side rules">
 
-```html form.html
-<input name="email" type="email" required />
-<input name="name" type="text" minlength="2" required />
-```
+    ```html
+    <input name="email" type="email" required />
+    <input name="age" type="number" min="18" max="120" />
+    ```
 
-## Server-side validation for safety
+    Native HTML constraints are the fastest way to reduce invalid submissions.
+  </Step>
+  <Step title="Validate on the server (optional)">
+    If you need stricter validation, submit to your own API first, validate, then forward to Formbase.
+  </Step>
+</Steps>
 
-```ts validate.ts
-import { z } from 'zod';
-
-const schema = z.object({
-  name: z.string().min(2),
-  email: z.string().email(),
-});
-
-const result = schema.safeParse(submission);
-if (!result.success) {
-  throw new Error('Invalid submission');
-}
-```
-
-## Protect data in transit and at rest
-
-- Use HTTPS to encrypt traffic in transit.
-- Encrypt databases and storage buckets at rest where possible.
-- Rotate credentials regularly.
-
-## Why client-side validation is not enough
-
-Anyone can bypass browser validation or submit directly to the endpoint. Always validate on the server side before processing or using data.
+<Callout type="note">
+  Anyone can bypass browser validation or submit directly to the endpoint. Use server-side validation for critical workflows.
+</Callout>

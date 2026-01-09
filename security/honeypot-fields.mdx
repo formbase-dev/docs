@@ -1,44 +1,36 @@
 ---
 title: "Honeypot Fields"
-sidebarTitle: "Honeypot Fields"
-description: "Formbase works seamlessly with honeypot fields to catch bots without hurting UX."
-icon: "jar"
+description: "Add a hidden field to catch basic bots."
 ---
 
+A honeypot field is a hidden input that legitimate users never fill, but basic bots often do. You can use this technique with Formbase by adding a hidden field and checking it in your UI or processing pipeline.
 
-Formbase processes honeypot fields like any other field, making it easy to filter spam server-side. A honeypot is a hidden input that real users never fill out—but bots often do.
+Formbase does not block honeypots automatically, so you should decide how to handle flagged submissions.
 
-## Hidden field with CSS
+<Steps>
+  <Step title="Add a hidden field">
 
-```html form.html
-<form action="https://submit.formbase.dev/f/YOUR_FORM_ID" method="POST">
-  <div class="honeypot">
-    <label for="company">Company</label>
-    <input id="company" name="company" type="text" tabindex="-1" />
-  </div>
+    ```html
+    <form action="https://formbase.dev/s/YOUR_FORM_ID" method="POST">
+      <input name="name" type="text" required />
+      <input name="email" type="email" required />
 
-  <label for="email">Email</label>
-  <input id="email" name="email" type="email" required />
-  <button type="submit">Send</button>
-</form>
+      <div style="position:absolute; left:-10000px;" aria-hidden="true">
+        <label for="company">Company</label>
+        <input id="company" name="company" type="text" tabindex="-1" autocomplete="off" />
+      </div>
 
-<style>
-  .honeypot {
-    position: absolute;
-    left: -9999px;
-  }
-</style>
-```
+      <button type="submit">Send</button>
+    </form>
+    ```
 
-## Server-side check
+    Real users never see or fill the hidden field.
+  </Step>
+  <Step title="Handle flagged submissions">
+    If the honeypot field has a value, treat the submission as spam in your workflow or remove it from the dashboard.
+  </Step>
+</Steps>
 
-```ts honeypot-check.ts
-if (formData.company) {
-  throw new Error('Bot detected');
-}
-```
-
-## Tips
-
-- Do not use `display: none`; some bots skip hidden fields.
-- Use a believable label to entice bots without confusing users.
+<Callout type="note">
+  For stronger protection, combine honeypots with CAPTCHA or rate limiting at the edge.
+</Callout>

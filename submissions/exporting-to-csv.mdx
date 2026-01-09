@@ -1,47 +1,27 @@
 ---
 title: "Exporting to CSV"
-sidebarTitle: "Export to CSV"
-description: "Download submissions as CSV with clear column mapping."
-icon: "file-csv"
+description: "Download submissions as a CSV file."
 ---
 
+CSV exports are useful for spreadsheets and quick analysis. Formbase generates a CSV with columns based on your form's field names and a row for each submission.
 
-CSV exports are perfect for spreadsheets and lightweight reporting.
+Use CSV when your data is mostly flat (text, email, single-value fields).
 
-## Where to find the export button
+<Steps>
+  <Step title="Open the submissions tab">
+    In the dashboard, open the form and go to the "Submissions" tab.
+  </Step>
+  <Step title="Export as CSV">
+    Click the "Export" button and choose "Export as CSV". The file downloads immediately.
+  </Step>
+</Steps>
 
-Open your form and click **Export** in the top-right of the submissions table.
+## What to expect in the CSV
 
-## CSV column structure
+- Columns are the field names you have submitted.
+- Missing fields appear as empty cells.
+- File uploads appear as URLs under `file` or `image`.
 
-- **Columns** are ordered by the form's key list.
-- **Column names** match your field names.
-- **Rows** represent each submission.
-
-### Basic CSV header and row
-
-```csv example.csv
-name,email,message
-```
-
-```csv example-row.csv
-Ada,ada@example.com,Hello from Formbase
-```
-
-### Nested or array data
-
-If a field contains an array or object, it is stringified by the export process. For richer structures, prefer JSON export.
-
-```csv nested-example.csv
-name,tags
-Ada,"[""beta"",""priority""]"
-```
-
-## Date formatting
-
-`createdAt` is not included in the CSV export by default. Use JSON export if you need timestamps.
-
-## Tips
-
-- Use simple field names to keep headers clean.
-- For analytics workflows, JSON exports are more predictable.
+<Callout type="note">
+  If you need nested data or arrays, use the JSON export instead.
+</Callout>

@@ -1,28 +1,24 @@
 ---
 title: "Email Notifications"
-sidebarTitle: "Email Notifications"
-description: "Get alerted when new submissions arrive."
-icon: "envelope"
+description: "Get an email when a new submission arrives."
 ---
 
+Formbase can send an email every time a form receives a new submission. This is useful for small teams or forms that require immediate follow-up.
 
-Formbase can send an email every time a new submission arrives.
+Notifications are enabled per form and are delivered using your configured email provider (SMTP or Resend).
 
 <Steps>
   <Step title="Enable notifications">
-    1. Open your form settings.
-    2. Toggle **Email notifications** on.
-    3. Save changes.
+    Open your form, go to the "Settings" tab, and toggle "Enable Form Submission Notifications".
+  </Step>
+  <Step title="Configure email delivery">
+    If you are self-hosting, set up SMTP or Resend in your environment. See [Email setup](/self-hosting/email-setup).
+  </Step>
+  <Step title="Test the flow">
+    Submit a test entry and confirm the email arrives.
   </Step>
 </Steps>
 
-## Use cases
-
-**Critical forms:** Enable notifications on forms that represent leads or support requests.
-
-**Team inboxes:** Use a shared inbox so the whole team can see submissions.
-
-## Tips
-
-- Use a shared inbox for teams.
-- Combine notifications with a CRM using exports.
+<Callout type="note">
+  Notification emails are sent to the form's default recipient email. Update it in settings if needed.
+</Callout>

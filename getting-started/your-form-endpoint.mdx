@@ -1,117 +1,67 @@
 ---
 title: "Your Form Endpoint"
-sidebarTitle: "Your Form Endpoint"
 description: "Where to find your endpoint and how to submit to it."
 icon: "link"
 ---
 
+Every Formbase form is identified by a unique ID. Your submit endpoint is always the base URL of your Formbase instance plus `/s/<form-id>`.
 
-Every Formbase form gets a unique endpoint. This is the URL your form submits to.
+For the hosted service:
 
-```text
-https://submit.formbase.dev/f/YOUR_FORM_ID
+```
+https://formbase.dev/s/YOUR_FORM_ID
 ```
 
-## Where to find it
+For self-hosting:
 
-Open your form in the dashboard and copy the endpoint shown on the form details page.
-
-## What it accepts
-
-- `multipart/form-data` for HTML form posts and file uploads
-- `application/json` for API-style submissions
-- Cross-origin submissions are allowed with CORS enabled
-
-## Example 1: HTML form action
-
-```html index.html
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Formbase Endpoint Example</title>
-  </head>
-  <body>
-    <form action="https://submit.formbase.dev/f/YOUR_FORM_ID" method="POST">
-      <label for="name">Name</label>
-      <input id="name" name="name" type="text" required />
-
-      <label for="email">Email</label>
-      <input id="email" name="email" type="email" required />
-
-      <button type="submit">Send</button>
-    </form>
-  </body>
-</html>
+```
+https://your-domain.com/s/YOUR_FORM_ID
 ```
 
-## Example 2: JSON submission with fetch
+## What the endpoint accepts
 
-Use JSON when you already have structured data and do not need file uploads.
+Formbase accepts the formats that browsers and APIs commonly send:
 
-```html index.html
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Formbase JSON Submission</title>
-  </head>
-  <body>
-    <button id="send">Send JSON</button>
+- `multipart/form-data` (for file uploads)
+- `application/x-www-form-urlencoded` (standard HTML forms)
+- `application/json` (server submissions and API-style posts)
 
-    <script>
-      const button = document.getElementById('send');
+<Callout type="note">
+  The same `/s/<form-id>` path is used for both POST submissions and the built-in success page. Browser posts return a `303` redirect to that page.
+</Callout>
 
-      button.addEventListener('click', async () => {
-        try {
-          const response = await fetch('https://submit.formbase.dev/f/YOUR_FORM_ID', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              name: 'Ada Lovelace',
-              email: 'ada@example.com',
-              message: 'Hello from JSON',
-            }),
-          });
+## Example submissions
 
-          if (!response.ok) {
-            throw new Error(`Submission failed: ${response.status}`);
-          }
+<Tabs>
+  <Tab title="HTML">
 
-          const payload = await response.json();
-          console.log('Submission stored:', payload);
-        } catch (error) {
-          console.error('Submission error', error);
-        }
-      });
-    </script>
-  </body>
-</html>
-```
+  ```html index.html
+  <form action="https://formbase.dev/s/YOUR_FORM_ID" method="POST">
+    <input name="name" placeholder="Name" required />
+    <input name="email" type="email" placeholder="Email" required />
+    <button type="submit">Send</button>
+  </form>
+  ```
 
-## Example 3: cURL for quick testing
+  Use `enctype="multipart/form-data"` when uploading files.
+  </Tab>
+  <Tab title="Server JSON">
 
-```bash
-curl -X POST \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Test","email":"test@example.com"}' \
-  https://submit.formbase.dev/f/YOUR_FORM_ID
-```
+  ```ts
+  const response = await fetch('https://formbase.dev/s/YOUR_FORM_ID', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ plan: 'pro', userId: '123' }),
+  });
 
-## When to use which
+  const result = await response.json();
+  console.log(result.data);
+  ```
 
-- **HTML form**: simplest, works without JavaScript, browser handles redirect.
-- **AJAX/JSON**: more control over UX, custom success and error handling, ideal for SPAs.
+  This is the best approach when you need a JSON response.
+  </Tab>
+</Tabs>
 
-## Next steps
+## CORS and preflight
 
-<CardGroup cols={2}>
-  <Card title="Receive your first submission" icon="inbox" href="/getting-started/receiving-your-first-submission">
-    Test the submission flow
-  </Card>
-  <Card title="HTML form integration" icon="code" href="/integrations/html-forms">
-    Traditional HTML form setup
-  </Card>
-</CardGroup>
+Formbase responds to `OPTIONS` preflight requests on `/s/<form-id>` and allows cross-origin POSTs by default. This makes it easy to post from any frontend.

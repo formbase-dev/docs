@@ -1,126 +1,92 @@
 ---
-title: "Svelte Integration"
-sidebarTitle: "Svelte"
-description: "Use Svelte with Formbase for simple or advanced submissions."
-icon: "s"
+title: "Svelte"
+description: "Submit to Formbase from Svelte components."
 ---
 
+Svelte forms can post directly to Formbase or submit with JavaScript. This guide shows a programmatic submission so you can update UI state and handle errors gracefully.
 
-Svelte makes forms concise and reactive.
+Remember: browser submissions return a `303` redirect, so treat that status as success.
 
-## Example 1: Basic JSON submission
+<Steps>
+  <Step title="Create the form">
+    Bind inputs to `name` attributes and prevent the default submit.
+  </Step>
+  <Step title="Send the submission">
 
-```svelte ContactForm.svelte
-<script lang="ts">
-  let name = '';
-  let email = '';
-  let message = '';
-  let status = '';
-  let isSubmitting = false;
+    <Tabs>
+      <Tab title="Basic submission">
 
-  const handleSubmit = async () => {
-    status = '';
-    isSubmitting = true;
+      ```svelte
+      <script>
+        let status = '';
+        let isSubmitting = false;
 
-    try {
-      const response = await fetch('https://submit.formbase.dev/f/YOUR_FORM_ID', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, message }),
-      });
+        const handleSubmit = async (event) => {
+          event.preventDefault();
+          status = '';
+          isSubmitting = true;
 
-      if (!response.ok) {
-        throw new Error(`Submission failed: ${response.status}`);
-      }
+          const response = await fetch('https://formbase.dev/s/YOUR_FORM_ID', {
+            method: 'POST',
+            body: new FormData(event.currentTarget),
+            redirect: 'manual',
+          });
 
-      status = 'Submitted!';
-      name = '';
-      email = '';
-      message = '';
-    } catch (error) {
-      console.error(error);
-      status = 'Submission failed. Please retry.';
-    } finally {
-      isSubmitting = false;
-    }
-  };
-</script>
+          status = response.status === 303 || response.ok
+            ? 'Submitted!'
+            : 'Submission failed.';
 
-<form on:submit|preventDefault={handleSubmit}>
-  <label for="name">Name</label>
-  <input id="name" bind:value={name} required />
+          isSubmitting = false;
+        };
+      </script>
 
-  <label for="email">Email</label>
-  <input id="email" type="email" bind:value={email} required />
+      <form on:submit|preventDefault={handleSubmit}>
+        <input name="name" placeholder="Name" required />
+        <input name="email" type="email" placeholder="Email" required />
+        <textarea name="message" required></textarea>
+        <button type="submit" disabled={isSubmitting}>
+          {isSubmitting ? 'Sending...' : 'Send'}
+        </button>
+        {#if status}<p>{status}</p>{/if}
+      </form>
+      ```
 
-  <label for="message">Message</label>
-  <textarea id="message" bind:value={message} required></textarea>
+      Svelte passes the form element via `event.currentTarget`.
+      </Tab>
+      <Tab title="File upload">
 
-  <button type="submit" disabled={isSubmitting}>
-    {isSubmitting ? 'Sending...' : 'Send'}
-  </button>
-  <p role="status">{status}</p>
-</form>
-```
+      ```svelte
+      <script>
+        let status = '';
 
-## Example 2: File upload with FormData
+        const handleSubmit = async (event) => {
+          event.preventDefault();
 
-```svelte UploadForm.svelte
-<script lang="ts">
-  let name = '';
-  let file: File | null = null;
-  let status = '';
-  let isSubmitting = false;
+          const response = await fetch('https://formbase.dev/s/YOUR_FORM_ID', {
+            method: 'POST',
+            body: new FormData(event.currentTarget),
+            redirect: 'manual',
+          });
 
-  const handleSubmit = async () => {
-    status = '';
-    isSubmitting = true;
+          status = response.status === 303 || response.ok
+            ? 'Uploaded!'
+            : 'Upload failed.';
+        };
+      </script>
 
-    const formData = new FormData();
-    formData.append('name', name);
-    if (file) {
-      formData.append('file', file);
-    }
+      <form on:submit|preventDefault={handleSubmit} enctype="multipart/form-data">
+        <input name="resume" type="file" />
+        <button type="submit">Upload</button>
+        {#if status}<p>{status}</p>{/if}
+      </form>
+      ```
 
-    try {
-      const response = await fetch('https://submit.formbase.dev/f/YOUR_FORM_ID', {
-        method: 'POST',
-        body: formData,
-      });
+      Add `enctype="multipart/form-data"` when files are present.
+      </Tab>
+    </Tabs>
+  </Step>
+</Steps>
 
-      if (!response.ok) {
-        throw new Error(`Upload failed: ${response.status}`);
-      }
-
-      status = 'Uploaded!';
-      name = '';
-      file = null;
-    } catch (error) {
-      console.error(error);
-      status = 'Upload failed. Please retry.';
-    } finally {
-      isSubmitting = false;
-    }
-  };
-</script>
-
-<form on:submit|preventDefault={handleSubmit}>
-  <label for="name">Name</label>
-  <input id="name" bind:value={name} required />
-
-  <label for="file">Attachment</label>
-  <input
-    id="file"
-    type="file"
-    on:change={(event) => {
-      const target = event.target as HTMLInputElement;
-      file = target.files?.[0] ?? null;
-    }}
-  />
-
-  <button type="submit" disabled={isSubmitting}>
-    {isSubmitting ? 'Uploading...' : 'Send'}
-  </button>
-  <p role="status">{status}</p>
-</form>
-```
+<Callout type="note">
+  For a JSON response, forward submissions from a server endpoint or server action.
+</Callout>

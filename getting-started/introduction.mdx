@@ -5,123 +5,68 @@ description: "What Formbase is and how to get your first submission."
 icon: "house"
 ---
 
+Formbase is an open-source backend for form submissions. You build the form UI in your app or site, then send the data to a Formbase endpoint. Formbase stores each submission, shows it in the dashboard, and can email you when new data arrives.
 
-Formbase gives your forms a backend without you running one. You create a form in the dashboard, copy the endpoint, and start receiving submissions. The same endpoint works for traditional HTML forms, single-page apps, and API-style JSON posts.
+The workflow is simple: create a form in the dashboard, post to its endpoint, and review submissions. Browser posts redirect to a built-in success page, while server requests receive JSON.
 
-Here is the big idea:
+## How Formbase works
 
-- You own the form markup and UI.
-- Formbase handles submission storage, files, and email notifications.
-- You can export data any time.
+<Steps>
+  <Step title="Create a form endpoint">
+    Forms live in the dashboard. Each form gets a unique endpoint like `https://formbase.dev/s/your-form-id`.
+  </Step>
+  <Step title="Send a submission">
+    Any HTTP client can submit. For static sites, use a normal HTML form. For apps, use fetch or a server action.
+  </Step>
+  <Step title="Review and notify">
+    Submissions appear in the dashboard. Enable email notifications if you want alerts for new entries.
+  </Step>
+</Steps>
 
-## Quick Start (Two Ways)
+<Callout type="note">
+  Formbase does not enforce a field schema. The `name` attributes you send become keys in your submission data.
+</Callout>
 
-### Example 1: Traditional HTML submission
+## Quick start examples
 
-This is the simplest possible path. The browser submits the form and handles the redirect.
+<Tabs>
+  <Tab title="HTML form">
 
-```html index.html
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Formbase Quick Start</title>
-  </head>
-  <body>
-    <form
-      action="https://submit.formbase.dev/f/YOUR_FORM_ID"
-      method="POST"
-    >
-      <label for="name">Name</label>
-      <input id="name" name="name" type="text" required />
+  ```html index.html
+  <form action="https://formbase.dev/s/YOUR_FORM_ID" method="POST">
+    <input name="name" placeholder="Name" required />
+    <input name="email" type="email" placeholder="Email" required />
+    <textarea name="message" required></textarea>
+    <button type="submit">Send</button>
+  </form>
+  ```
 
-      <label for="email">Email</label>
-      <input id="email" name="email" type="email" required />
+  The browser handles the redirect after submission.
+  </Tab>
+  <Tab title="Server submit">
 
-      <label for="message">Message</label>
-      <textarea id="message" name="message" required></textarea>
+  ```ts server.ts
+  const response = await fetch('https://formbase.dev/s/YOUR_FORM_ID', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name: 'Ada', email: 'ada@example.com' }),
+  });
 
-      <button type="submit">Send</button>
-    </form>
-  </body>
-</html>
-```
+  const result = await response.json();
+  console.log(result.message, result.data);
+  ```
 
-### Example 2: AJAX submission with better UI control
-
-Use JavaScript when you want loading states, inline error messaging, or SPA-friendly behavior.
-
-```html index.html
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Formbase AJAX Quick Start</title>
-  </head>
-  <body>
-    <form id="contact-form">
-      <label for="name">Name</label>
-      <input id="name" name="name" type="text" required />
-
-      <label for="email">Email</label>
-      <input id="email" name="email" type="email" required />
-
-      <label for="message">Message</label>
-      <textarea id="message" name="message" required></textarea>
-
-      <button type="submit" id="submit">Send</button>
-      <p id="status" role="status" aria-live="polite"></p>
-    </form>
-
-    <script>
-      const form = document.getElementById('contact-form');
-      const status = document.getElementById('status');
-      const submit = document.getElementById('submit');
-
-      form.addEventListener('submit', async (event) => {
-        event.preventDefault();
-        status.textContent = '';
-        submit.disabled = true;
-
-        try {
-          const response = await fetch('https://submit.formbase.dev/f/YOUR_FORM_ID', {
-            method: 'POST',
-            body: new FormData(form),
-          });
-
-          if (!response.ok) {
-            throw new Error(`Submission failed: ${response.status}`);
-          }
-
-          status.textContent = 'Thanks! We received your message.';
-          form.reset();
-        } catch (error) {
-          console.error(error);
-          status.textContent = 'Something went wrong. Please try again.';
-        } finally {
-          submit.disabled = false;
-        }
-      });
-    </script>
-  </body>
-</html>
-```
-
-## What happens after submission
-
-- Submissions appear in your dashboard under the form.
-- You can enable email notifications for instant alerts.
-- Exports are available as CSV or JSON.
+  Server requests receive JSON with the data you submitted.
+  </Tab>
+</Tabs>
 
 ## Next steps
 
 <CardGroup cols={2}>
   <Card title="Create your first form" icon="plus" href="/getting-started/creating-your-first-form">
-    Set up a form in the dashboard
+    Set up a form in the dashboard and grab its endpoint.
   </Card>
   <Card title="Find your endpoint" icon="link" href="/getting-started/your-form-endpoint">
-    Learn about the form endpoint URL
+    Learn how endpoints work for hosted and self-hosted setups.
   </Card>
 </CardGroup>

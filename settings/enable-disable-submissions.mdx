@@ -1,25 +1,21 @@
 ---
 title: "Enable or Disable Submissions"
-sidebarTitle: "Enable/Disable"
-description: "Pause forms without deleting them."
-icon: "toggle-on"
+description: "Pause new submissions for a form."
 ---
 
+Formbase lets you toggle whether a form is accepting new submissions. This is useful when you want to pause a campaign, stop a waitlist, or prevent additional entries while you process responses.
 
-Use this when you want to pause submissions temporarily.
+The toggle is stored with the form and reflected in the dashboard.
 
 <Steps>
-  <Step title="Disable a form during maintenance">
-    1. Open your form settings.
-    2. Toggle **Accept submissions** off.
-    3. Save changes.
+  <Step title="Open the form settings">
+    Go to the form in your dashboard and open the "Settings" tab.
   </Step>
-  <Step title="Re-enable after updates">
-    Once your site is ready, re-enable submissions and run a quick test entry.
+  <Step title="Toggle submissions">
+    Switch "Enable Form Submissions" on or off.
   </Step>
 </Steps>
 
-## Tips
-
-- Disabling submissions does not remove existing data.
-- Use this toggle while updating form fields or integrations.
+<Callout type="note">
+  The open-source endpoint does not currently enforce the toggle at the HTTP layer. If you need a hard block, remove the form from your site or add a reverse proxy rule to block POST requests.
+</Callout>

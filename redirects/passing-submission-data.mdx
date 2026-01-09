@@ -1,98 +1,54 @@
 ---
 title: "Passing Submission Data"
-sidebarTitle: "Passing Data"
-description: "Send submission IDs or field values to your thank-you page."
-icon: "share"
+description: "Use submitted values on your thank-you page."
 ---
 
+Formbase stores every submission, but sometimes you want the values immediately after submit to personalize the next screen. You can do this in two ways:
 
-Sometimes your thank-you page needs to know what was submitted. Formbase supports passing data in query parameters or reading the JSON response.
+- Use the existing form data in the browser
+- Submit from the server and use the JSON response
 
-## Example 1: Pass a submission ID via AJAX
+<Steps>
+  <Step title="Client-side data (fastest)">
+    Use the values you already have in the browser and redirect with state or query params.
 
-```html form.html
-<form id="contact-form">
-  <input name="email" type="email" required />
-  <button type="submit">Send</button>
-</form>
+    ```js
+    const formData = new FormData(formElement);
 
-<script>
-  const form = document.getElementById('contact-form');
+    const response = await fetch('https://formbase.dev/s/YOUR_FORM_ID', {
+      method: 'POST',
+      body: formData,
+      redirect: 'manual',
+    });
 
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-
-    try {
-      const response = await fetch('https://submit.formbase.dev/f/YOUR_FORM_ID', {
-        method: 'POST',
-        body: new FormData(form),
-      });
-
-      if (!response.ok) {
-        throw new Error(`Submission failed: ${response.status}`);
-      }
-
-      const payload = await response.json();
-      const submissionId = payload.submissionId;
-      window.location.href = `/thank-you?submissionId=${submissionId}`;
-    } catch (error) {
-      console.error(error);
-      window.location.href = '/error';
+    if (response.status === 303 || response.ok) {
+      sessionStorage.setItem('lastSubmission', JSON.stringify({
+        email: formData.get('email'),
+      }));
+      window.location.href = '/thanks';
     }
-  });
-</script>
-```
+    ```
 
-## Example 2: Pass a field value to the thank-you page
+    On your thank-you page, read `sessionStorage` and render a personalized message.
+  </Step>
+  <Step title="Server-side data (structured)">
+    Submit from your server and return the JSON payload to your client.
 
-```html newsletter.html
-<form id="newsletter">
-  <input id="email" name="email" type="email" required />
-  <button type="submit">Subscribe</button>
-</form>
+    ```ts
+    const response = await fetch('https://formbase.dev/s/YOUR_FORM_ID', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'ada@example.com' }),
+    });
 
-<script>
-  const form = document.getElementById('newsletter');
+    const result = await response.json();
+    // result.data contains the submitted object
+    ```
 
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const formData = new FormData(form);
+    This is the best option when you need a reliable JSON response.
+  </Step>
+</Steps>
 
-    try {
-      const response = await fetch('https://submit.formbase.dev/f/YOUR_FORM_ID', {
-        method: 'POST',
-        body: formData,
-      });
-
-      if (!response.ok) {
-        throw new Error(`Submission failed: ${response.status}`);
-      }
-
-      const email = encodeURIComponent(String(formData.get('email') ?? ''));
-      window.location.href = `/thank-you?email=${email}`;
-    } catch (error) {
-      console.error(error);
-      window.location.href = '/error';
-    }
-  });
-</script>
-```
-
-## Example 3: Read data on the thank-you page
-
-```html thank-you.html
-<p>Thanks, <span id="email-output"></span>!</p>
-
-<script>
-  const params = new URLSearchParams(window.location.search);
-  const email = params.get('email');
-  if (email) {
-    document.getElementById('email-output').textContent = email;
-  }
-</script>
-```
-
-## Notes
-
-- Avoid sending sensitive data in query strings.
-- Use a short-lived token or submission ID for secure lookups.
+<Callout type="note">
+  Browser requests receive a redirect instead of JSON. Use a server action or API route if you need the response body.
+</Callout>

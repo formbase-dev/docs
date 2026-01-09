@@ -5,31 +5,33 @@ description: "Checklist for a stable and secure deployment."
 icon: "rocket"
 ---
 
-
-Use this checklist before going live.
+Before you go live, ensure your Formbase instance has stable storage, email delivery, and a secure public URL. The checklist below mirrors how the app behaves in production.
 
 ## Production checklist
 
 - Set `NEXT_PUBLIC_APP_URL` to your public domain.
-- Enable TLS (HTTPS) at your reverse proxy.
-- Configure backups for your database and storage bucket.
-- Set rate limits at the edge.
-- Monitor logs and alerts for failures.
+- Use HTTPS (TLS) at your reverse proxy or hosting platform.
+- Configure database backups and storage bucket backups.
+- Configure SMTP or Resend for auth and submission emails.
+- Set `ALLOW_SIGNIN_SIGNUP=false` if you want to restrict new accounts.
+- Add rate limiting at the edge for `/s/*` endpoints.
 
-## Reverse proxy headers
+## Build and run
 
-```nginx nginx.conf
+```bash
+# From the repo root
+bun install
+bun run build
+bun --cwd apps/web run start
+```
+
+## Reverse proxy headers (Nginx)
+
+```nginx
 proxy_set_header X-Forwarded-Proto $scheme;
 proxy_set_header X-Forwarded-Host $host;
 ```
 
-## Health check
-
-```bash health-check.sh
-curl -I https://forms.example.com
-```
-
-## Tips
-
-- Use a staging environment for testing upgrades.
-- Document your recovery plan and credentials.
+<Callout type="note">
+  Use a staging environment when upgrading. Form submissions are real data, and rollbacks should be tested.
+</Callout>

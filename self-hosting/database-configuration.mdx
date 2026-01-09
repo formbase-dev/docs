@@ -5,23 +5,28 @@ description: "Use SQLite locally or Turso in production."
 icon: "database"
 ---
 
+Formbase uses libSQL (SQLite-compatible) via Drizzle. You can run a local SQLite file in development or use Turso in production for a managed libSQL database.
 
-Formbase uses a libSQL-compatible database. You can run SQLite locally or use Turso in production.
+<Steps>
+  <Step title="Local SQLite (file)">
 
-## Local SQLite (file)
+    ```ini
+    DATABASE_URL=file:./local.db
+    ```
 
-```ini .env
-DATABASE_URL=file:/data/formbase.db
-```
+    This is the simplest local setup and works well for development.
+  </Step>
+  <Step title="Turso (libSQL)">
 
-## Turso (libsql)
+    ```ini
+    DATABASE_URL=libsql://your-db.turso.io
+    TURSO_AUTH_TOKEN=your-token
+    ```
 
-```ini .env
-DATABASE_URL=libsql://your-db.turso.io
-TURSO_AUTH_TOKEN=your-token
-```
+    The auth token is required for all `libsql://` URLs.
+  </Step>
+</Steps>
 
-## Tips
-
-- Back up your SQLite file regularly.
-- Use Turso for multi-region reliability.
+<Callout type="note">
+  Back up your SQLite file regularly, or use a managed libSQL provider for automated backups.
+</Callout>

@@ -3,45 +3,59 @@ title: "Formbase Documentation"
 description: "Open-source form backend. Get submissions in your inbox and dashboard. No backend code required."
 ---
 
-Formbase gives your HTML forms a backend. Create a form, copy the endpoint, and start receiving submissions. Works with traditional HTML forms, single-page apps, and API-style JSON posts.
+Formbase is an open-source form backend that receives submissions from any frontend, stores them, and notifies you. You own the UI and validation, while Formbase handles storage, file uploads, and email alerts.
+
+Every form gets a unique endpoint like `https://formbase.dev/s/your-form-id` (or `https://your-domain.com/s/your-form-id` when self-hosted). Browser posts land on a built-in success page, and server submissions return JSON.
 
 <CardGroup cols={2}>
   <Card title="Create your first form" icon="plus" href="/getting-started/creating-your-first-form">
-    Set up a form in the dashboard and get your endpoint
+    Set up a form in the dashboard and get your endpoint.
   </Card>
   <Card title="Framework integrations" icon="puzzle-piece" href="/integrations/html-forms">
-    React, Vue, Next.js, Svelte, and more
+    React, Vue, Next.js, Svelte, and more.
   </Card>
   <Card title="File uploads" icon="cloud-arrow-up" href="/file-uploads/basic-file-upload">
-    Accept files with your form submissions
+    Accept files alongside text fields.
   </Card>
   <Card title="Self-hosting" icon="server" href="/self-hosting/requirements">
-    Run Formbase on your own infrastructure
+    Run Formbase on your own infrastructure.
   </Card>
 </CardGroup>
 
 ## Quick start: Plain HTML
 
-Copy this form and replace `YOUR_FORM_ID` with your endpoint from the dashboard.
+This is the simplest way to use Formbase. Post a standard HTML form and let Formbase handle the redirect.
 
-```html index.html
-<form action="https://submit.formbase.dev/f/YOUR_FORM_ID" method="POST">
-  <label for="name">Name</label>
-  <input id="name" name="name" type="text" required />
+<Steps>
+  <Step title="Create a form endpoint">
+    In the Formbase dashboard, create a new form and copy its endpoint URL.
+  </Step>
+  <Step title="Paste the endpoint into your form">
+    Use the endpoint as the form `action`. This works in any static site or template.
 
-  <label for="email">Email</label>
-  <input id="email" name="email" type="email" required />
+    ```html index.html
+    <form action="https://formbase.dev/s/YOUR_FORM_ID" method="POST">
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" required />
 
-  <label for="message">Message</label>
-  <textarea id="message" name="message" required></textarea>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required />
 
-  <button type="submit">Send</button>
-</form>
-```
+      <label for="message">Message</label>
+      <textarea id="message" name="message" required></textarea>
 
-That's it. Submissions appear in your dashboard. Enable email notifications for instant alerts.
+      <button type="submit">Send</button>
+    </form>
+    ```
 
-## Why Formbase?
+    The `name` attributes become the keys in your submission data.
+  </Step>
+  <Step title="Submit and check your dashboard">
+    Submit the form in a browser and confirm the submission appears in the dashboard.
+  </Step>
+</Steps>
+
+## Why Formbase
 
 <CardGroup cols={3}>
   <Card title="Open Source" icon="github">

@@ -1,30 +1,20 @@
 ---
 title: "CORS Policies"
-sidebarTitle: "CORS Policies"
-description: "Formbase supports cross-origin submissions by default with configurable restrictions."
-icon: "globe"
+description: "Cross-origin rules for Formbase endpoints."
 ---
 
+Formbase is designed to accept submissions from any frontend. The `/s/<form-id>` endpoint includes permissive CORS headers so you can post from different domains without extra configuration.
 
-Formbase allows cross-origin submissions by default so your forms work from any domain. You can restrict origins at your edge for additional security.
+This is especially useful for static sites, Jamstack apps, and client-side forms.
 
-## Restrict origins at the edge
+## Default CORS behavior
 
-If you self-host, add an allowlist at your reverse proxy.
+- `Access-Control-Allow-Origin: *`
+- `Access-Control-Allow-Methods: POST, OPTIONS`
+- `Access-Control-Allow-Headers: Content-Type, Authorization`
 
-```nginx nginx.conf
-add_header Access-Control-Allow-Origin "https://example.com" always;
-add_header Access-Control-Allow-Methods "POST, OPTIONS" always;
-add_header Access-Control-Allow-Headers "Content-Type, Authorization" always;
-```
+Formbase also responds to `OPTIONS` preflight requests.
 
-## Troubleshooting a CORS error
-
-- Confirm the request method is `POST`.
-- Ensure the endpoint is correct and uses HTTPS.
-- If you added a custom proxy, verify it forwards `OPTIONS` requests.
-
-## Tips
-
-- CORS affects browser requests only; server-to-server calls ignore it.
-- Keep your allowlist as narrow as possible.
+<Callout type="note">
+  If you self-host and want stricter CORS rules, place Formbase behind a proxy that enforces allowed origins.
+</Callout>

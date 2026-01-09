@@ -1,28 +1,24 @@
 ---
 title: "Data Retention"
-sidebarTitle: "Data Retention"
-description: "Control how long submissions are kept."
-icon: "clock"
+description: "Understand how long submissions are stored."
 ---
 
+Formbase stores submissions until you delete them. There is no automatic expiration or retention policy enforced by the application.
 
-Data retention helps you manage privacy and storage costs.
+If you need to comply with retention requirements, you can delete submissions manually or automate cleanup at the database level.
 
 <Steps>
-  <Step title="Configure retention settings">
-    1. Open your form settings.
-    2. Toggle **Data retention** on to keep submissions indefinitely.
-    3. Save changes.
+  <Step title="Delete individual submissions">
+    Use the submissions table to delete specific rows when they are no longer needed.
+  </Step>
+  <Step title="Delete an entire form">
+    Deleting a form removes all associated submissions.
+  </Step>
+  <Step title="Automate cleanup (self-hosted)">
+    Run a scheduled job against your database if you need time-based retention.
   </Step>
 </Steps>
 
-## Use cases
-
-**Keep submissions indefinitely:** Enable retention for forms where you need long-term records.
-
-**Sensitive forms:** Turn retention off if you want submissions removed after a fixed retention period.
-
-## Tips
-
-- Match your retention policy to your legal requirements.
-- Export data before changing retention settings.
+<Callout type="note">
+  Exports are available before deletion if you want to archive data.
+</Callout>

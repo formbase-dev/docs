@@ -1,36 +1,41 @@
 ---
-title: "File Storage (MinIO)"
+title: "File Storage"
 sidebarTitle: "File Storage"
 description: "Configure S3-compatible storage for file uploads."
 icon: "hard-drive"
 ---
 
+Formbase stores uploaded files in an S3-compatible bucket and returns a signed URL for access. File uploads require storage configuration; text-only forms do not.
 
-Formbase stores uploaded files in an S3-compatible bucket. MinIO is the easiest local option.
+<Steps>
+  <Step title="Local development with MinIO">
 
-## MinIO local configuration
+    ```ini
+    STORAGE_ENDPOINT=localhost
+    STORAGE_PORT=9002
+    STORAGE_USESSL=false
+    STORAGE_ACCESS_KEY=formbase
+    STORAGE_SECRET_KEY=password
+    STORAGE_BUCKET=formbase
+    ```
 
-```ini .env
-STORAGE_ENDPOINT=minio
-STORAGE_PORT=9002
-STORAGE_USESSL=false
-STORAGE_ACCESS_KEY=formbase
-STORAGE_SECRET_KEY=password
-STORAGE_BUCKET=formbase
-```
+    These defaults match the Docker Compose file in the repo.
+  </Step>
+  <Step title="Production storage (R2 or S3)">
 
-## S3-compatible provider
+    ```ini
+    STORAGE_ENDPOINT=<account-id>.r2.cloudflarestorage.com
+    STORAGE_PORT=443
+    STORAGE_USESSL=true
+    STORAGE_ACCESS_KEY=your-access-key
+    STORAGE_SECRET_KEY=your-secret-key
+    STORAGE_BUCKET=formbase
+    ```
 
-```ini .env
-STORAGE_ENDPOINT=s3.us-east-1.amazonaws.com
-STORAGE_PORT=443
-STORAGE_USESSL=true
-STORAGE_ACCESS_KEY=your-access-key
-STORAGE_SECRET_KEY=your-secret-key
-STORAGE_BUCKET=formbase
-```
+    Any S3-compatible provider works as long as the endpoint and credentials are correct.
+  </Step>
+</Steps>
 
-## Tips
-
-- Keep buckets private and use signed URLs for downloads.
-- Rotate storage credentials regularly.
+<Callout type="note">
+  Keep buckets private and rely on signed URLs if you need controlled access to uploads.
+</Callout>

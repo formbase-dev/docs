@@ -1,22 +1,22 @@
 ---
 title: "Exporting to JSON"
-sidebarTitle: "Export to JSON"
-description: "Download submissions as JSON for full fidelity."
-icon: "brackets-curly"
+description: "Download submissions as JSON for programmatic processing."
 ---
 
+JSON exports are best when you want to process submissions programmatically or preserve structured fields like arrays and objects. Formbase exports a JSON array where each item is the submitted data object.
 
-JSON exports preserve nested data structures and are ideal for integrations and analytics.
+<Steps>
+  <Step title="Open the submissions tab">
+    In the dashboard, open the form and go to the "Submissions" tab.
+  </Step>
+  <Step title="Export as JSON">
+    Click the "Export" button and choose "Export as JSON". The file downloads immediately.
+  </Step>
+</Steps>
 
-## Where to find the export button
+## Export format
 
-Open your form and click **Export** in the top-right of the submissions table.
-
-## JSON structure
-
-Exports are a JSON array. Each item is the submitted data object.
-
-```json submissions.json
+```json
 [
   {
     "name": "Ada Lovelace",
@@ -26,26 +26,9 @@ Exports are a JSON array. Each item is the submitted data object.
   {
     "name": "Grace Hopper",
     "email": "grace@example.com",
-    "message": "Hi there"
+    "message": "Another submission"
   }
 ]
 ```
 
-## Nested and array data
-
-JSON exports preserve arrays and objects.
-
-```json nested-submissions.json
-[
-  {
-    "name": "Ada",
-    "tags": ["beta", "priority"],
-    "meta": { "source": "pricing" }
-  }
-]
-```
-
-## Tips
-
-- Use JSON when you need timestamps or nested data.
-- For spreadsheet workflows, CSV exports are easier to open.
+Only the submitted data is included. Metadata like IDs and timestamps stay in the dashboard.

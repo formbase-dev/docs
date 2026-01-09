@@ -1,49 +1,27 @@
 ---
 title: "Spam Protection"
-sidebarTitle: "Spam Protection"
-description: "Formbase helps protect your forms from spam with multiple defense layers."
-icon: "shield-halved"
+description: "Add spam protection in front of Formbase."
 ---
 
+Formbase does not include built-in spam detection. If you need protection against automated submissions, add it in your frontend or at the edge before forwarding data to Formbase.
 
-Formbase supports multiple spam protection strategies out of the box. Combine techniques for the best results.
+Here are the most common patterns.
 
-## Strategy checklist
+<CardGroup cols={2}>
+  <Card title="CAPTCHA" icon="shield">
+    Add reCAPTCHA or Turnstile to your form and block submissions when verification fails.
+  </Card>
+  <Card title="Edge rules" icon="filter">
+    Use a reverse proxy or CDN rules to block suspicious traffic or known bot patterns.
+  </Card>
+  <Card title="Server-side validation" icon="server">
+    Post to your own API first, validate the request, then forward to Formbase.
+  </Card>
+  <Card title="Honeypot fields" icon="bug">
+    Add a hidden field and treat filled submissions as spam.
+  </Card>
+</CardGroup>
 
-- Use a honeypot field (see next page).
-- Add basic client-side validation.
-- Rate-limit submission bursts.
-- Block obvious bot user agents at your edge.
-
-## Time-based trap
-
-Reject submissions that happen too quickly.
-
-```html form.html
-<form id="contact-form">
-  <input type="hidden" name="form_started_at" value="" />
-  <input name="email" type="email" required />
-  <button type="submit">Send</button>
-</form>
-
-<script>
-  const form = document.getElementById('contact-form');
-  form.form_started_at.value = Date.now().toString();
-</script>
-```
-
-On the server, reject if the submission is faster than a human could complete.
-
-## Simple bot challenge
-
-```html challenge.html
-<label for="challenge">What is 2 + 3?</label>
-<input id="challenge" name="challenge" type="text" required />
-```
-
-Check the answer server-side before processing.
-
-## Notes
-
-- Combine multiple defenses for better results.
-- Avoid adding too much friction for real users.
+<Callout type="note">
+  Combine multiple techniques for the best results. CAPTCHA + rate limiting is a common baseline.
+</Callout>
